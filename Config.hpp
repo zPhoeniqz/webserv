@@ -13,6 +13,15 @@ class CGIConfig {};
 
 class RouteConfig {
     public:
+      RouteConfig(const string name,
+                  const std::set<HttpMethod> &accepted_http_methods,
+                  const bool enable_redirection, const string target_directory,
+                  const bool enable_directory_listing,
+                  const string default_directory_file,
+                  const string client_upload_dir, const CGIConfig *cgi_config);
+      RouteConfig(const RouteConfig &other);
+      ~RouteConfig();
+
       const string name;
       const std::set<HttpMethod> accepted_http_methods;
       const bool enable_redirection;
@@ -20,7 +29,7 @@ class RouteConfig {
       const bool enable_directory_listing;
       const string default_directory_file;
       const string client_upload_dir;
-      const CGIConfig cgi_config;
+      const CGIConfig *cgi_config; // NULL = no CGI
       // TODO http redirection configuration options @sstark @pbindl
 };
 
